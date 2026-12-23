@@ -1,174 +1,33 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>컴활 2급 상세페이지 보고</title>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컴활 2급 상세페이지 비교</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1f2937;background:#f3f4f6}
-.intro{max-width:1180px;margin:0 auto;padding:28px 20px 14px}.intro h1{font-size:28px;margin:0 0 10px}.intro p{line-height:1.75;margin:6px 0;color:#374151}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.controls button{min-height:40px;padding:0 16px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;font-weight:700;cursor:pointer}.controls button.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1600px;margin:0 auto;padding:10px 14px 20px}
-.col{min-width:0}.col>h2{font-size:17px;margin:6px 2px 8px}.col>h2 span{font-weight:400;color:#6b7280;font-size:14px}
-.pane{position:relative;height:calc(100vh - 235px);min-height:520px;overflow-y:auto;background:#fff;border:1px solid #d1d5db;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
-/* mini site */
-.site{font-size:14px;line-height:1.6}.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e5e7eb;background:#fff;position:sticky;top:0;z-index:5}
-.logo{font-weight:900;color:#1d4ed8;font-size:18px}.nav{display:flex;gap:12px;font-size:12.5px;color:#4b5563;flex-wrap:wrap}
-.sec{padding:26px 18px}.sec h3{font-size:20px;line-height:1.35;margin:0 0 14px;text-align:center}
-.before .band{background:#dbeafe;border-radius:8px;padding:8px}.before .band.pink{background:#fce7f3}.before .band.lav{background:#ede9fe}
-.after .sec.alt1{background:#eef4ff}.after .sec.alt2{background:#fff1f4}.after .sec.alt3{background:#f0fdfa}
-.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px}.tabs b{padding:7px 14px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:13px}.tabs span{padding:7px 14px;color:#6b7280;font-size:13px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff}
-.thumb{height:110px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-weight:800;text-align:center;padding:8px}
-.thumb small{font-weight:400;opacity:.9}.thumb .fakebtn{background:#fff;color:#1d4ed8;border-radius:6px;padding:3px 12px;font-size:12px}
-.price s{color:#9ca3af}.price b{font-size:19px;color:#111827}.plan{color:#2563eb;font-size:12.5px;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
-.cart{margin-top:8px;height:25px;padding:0 10px;border:0;border-radius:5px;background:#f9a8d4;color:#831843;font-size:12px;cursor:pointer}
-.bigbtn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;border-radius:11px;background:#ea580c;color:#fff;font-weight:800;text-decoration:none}
-.ghostbtn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border-radius:11px;border:1px solid #cbd5e1;color:#1f2937;font-weight:700;background:#fff;width:100%;cursor:pointer}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#eff6ff;border-radius:11px;padding:14px}.after .mini{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.review{background:#eff6ff;border-radius:11px;padding:14px;margin-bottom:10px}.after .review{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px;margin-right:6px}
-.rtabs{display:flex;gap:6px;margin-bottom:12px}.rtabs button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700}.rtabs button.on{background:#1d4ed8;color:#fff}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feat div{background:#fff;border:1px solid #e5e7eb;border-radius:11px;padding:13px}.feat b{display:block;margin-bottom:4px}
-.yt{aspect-ratio:16/9;border-radius:11px;background:#111827;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:12px 0;cursor:pointer}.yt i{font-style:normal;font-size:40px}
-table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}th,td{border:1px solid #e5e7eb;padding:8px;text-align:center}th{background:#eff6ff}
-.faq{border-bottom:1px solid #e5e7eb}.faq button{width:100%;text-align:left;background:none;border:0;padding:14px 4px;font-weight:700;cursor:pointer;font-size:14px}.faq p{display:none;margin:0 4px 14px;color:#4b5563}.faq.open p{display:block}
-.notice p{margin:10px 0;color:#4b5563}.summary{background:#eef4ff;border-radius:12px;padding:16px;margin-bottom:14px}.summary ul{margin:8px 0 0;padding-left:18px}
-.nitem{padding:14px 0;border-bottom:1px solid #dde3f0}.nitem h4{margin:0 0 6px}.refund{background:#fff1f4;border-radius:12px;padding:14px;border:0}
-.foot{background:#f9fafb;color:#6b7280;font-size:12px;padding:22px 18px 90px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
-.stickybar{position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.13);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-.stickybar .p{white-space:nowrap}.stickybar .p s{color:#9ca3af;font-size:12px}.stickybar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;background:#ea580c;color:#fff;font-weight:800;border-radius:11px;text-decoration:none}
-.topbtn{position:sticky;bottom:16px;float:right;margin-right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;cursor:pointer}
-dialog{width:min(760px,94vw);max-height:90dvh;border:0;border-radius:18px;padding:0}dialog::backdrop{background:rgba(15,23,42,.55)}
-.mbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e5e7eb}.mclose{width:44px;height:44px;font-size:24px;border:0;background:none;cursor:pointer}.mbody{overflow:auto;padding:16px}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:999px;display:none;z-index:50}
-@media(max-width:820px){.split{grid-template-columns:1fr}.pane{height:72vh}.col.hide{display:none}.intro h1{font-size:23px}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:flex;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
+.pane{flex:1 1 50%;display:flex;flex-direction:column;min-width:0}
+.pane+.pane{border-left:3px solid #15364e}
+.label{flex:0 0 auto;padding:8px 14px;background:#15364e;color:#fff;font-size:14px;font-weight:800}
+.pane:last-child .label{background:#f06423}
+iframe{flex:1;width:100%;border:0}
+@media(max-width:760px){body{flex-direction:column}.pane{flex:1 1 50%}.pane+.pane{border-left:0;border-top:3px solid #15364e}}
 </style></head><body>
-<div class="intro" id="overview">
-<h1>컴활 2급 상세페이지 보고</h1>
-<p>봤어. v2 확실히 풍성해졌더라. 여기까지 만든 거 자체가 일이었을 텐데 고생했어. 지금 만든 걸 뒤집자는 얘기는 아니고, 네 페이지 모습을 왼쪽에 그대로 재현해두고 오른쪽에는 같은 페이지에 내가 말한 것만 적용해봤어. 두 쪽을 같이 스크롤하면서 비교해봐. 버튼이랑 모달은 직접 눌러보고, 스크롤 액션은 오르내려보면 차이가 보여.</p>
-<p id="design">한마디로 방향은 이거야. 배경은 차분하게, 버튼만 진하게. 내용은 이미 충분하니까 읽는 순서랑 구매 동선만 잡으면 돼.</p>
-<div class="controls" id="priority">
-<button id="syncBtn" class="on" type="button">같이 스크롤</button>
-<button data-show="both" class="on" type="button">반반 보기</button>
-<button data-show="before" type="button">지금 페이지만</button>
-<button data-show="after" type="button">바꾼 모습만</button>
-</div></div>
-
-<div class="split">
-<div class="col" id="colBefore"><h2>지금 페이지 <span>네가 보내준 v2 모습 그대로</span></h2><div class="pane" id="paneBefore"></div></div>
-<div class="col" id="colAfter"><h2>이렇게 바꾸면 <span>같은 페이지에 수정만 적용</span></h2><div class="pane" id="paneAfter"></div></div>
-</div>
-<div class="toast" id="toast"></div>
-<dialog id="modal" aria-labelledby="planTitle"><div class="mbar"><strong id="planTitle">학습계획표</strong><button class="mclose" id="planClose" aria-label="닫기">×</button></div>
-<div class="mbody"><table><tr><th>주차</th><th>필기</th><th>실기</th></tr><tr><td>1주</td><td>컴퓨터 일반</td><td>엑셀 기본</td></tr><tr><td>2주</td><td>스프레드시트</td><td>함수·차트</td></tr><tr><td>3주</td><td>기출 풀이</td><td>모의고사</td></tr><tr><td>4주</td><td>오답 정리</td><td>실전 연습</td></tr></table>
-<p style="color:#4b5563;line-height:1.7">이렇게 같은 페이지에서 뜨면 다른 주소로 넘어가는 느낌이 없어. 모바일에서도 표라서 글자가 작아지지 않고.</p></div></dialog>
-
+<div class="pane"><div class="label">지금 페이지</div><iframe id="left" src="original.html" title="지금 페이지"></iframe></div>
+<div class="pane"><div class="label">이렇게 바꾸면</div><iframe id="right" src="changed.html" title="이렇게 바꾸면"></iframe></div>
 <script>
-function site(after){
- const A=after;
- const product=(title,oldP,newP)=>`<div class="card"><div class="thumb">${title}<small>합격다드림</small>${A?'':'<span class="fakebtn">수강신청 👆</span>'}</div>
- <p class="price"><s>₩${oldP}</s> <b>₩${newP}</b></p>
- <button class="plan" data-plan="${A?'modal':'drive'}">학습계획표 보기</button>
- ${A?'<a class="bigbtn" href="#" onclick="return false">바로 수강신청</a><button class="ghostbtn" type="button">장바구니 담기</button>':'<br><button class="cart" type="button">장바구니</button>'}</div>`;
- const review=(who,text)=>`<div class="review reveal" data-course="com2">${A?'<span class="badge">컴활 2급</span><small>2026년 합격</small>':''}<p><b>${who}</b><br>${text}</p><span class="plan">합격 후기 원문 보기</span></div>`;
- const feat=(t,d)=>`<div class="reveal"><b>${t}</b>${d}</div>`;
- const noticeItems=[['강의 구성','패키지 구성과 수강 기간에 대한 안내입니다.'],['수강 기간','결제일부터 정해진 기간 동안 수강할 수 있습니다.'],['교재 안내','교재는 별도 구입이며 강의 화면에서도 확인할 수 있습니다.'],['환불 규정','환불은 관련 법령과 학원 규정에 따라 처리됩니다.'],['기기 제한','동시 접속과 기기 등록에는 제한이 있을 수 있습니다.'],['저작권','강의 자료의 무단 복제와 배포를 금지합니다.'],['기타','자세한 사항은 고객센터로 문의해 주세요.']];
- return `<div class="site ${A?'after':'before'}">
- <div class="hd"><span class="logo">합격다드림</span><nav class="nav"><span>공지사항</span><span>합격후기</span><span>수강신청</span><span>쿠폰발급</span><span>다드림CBT</span></nav></div>
- <section class="sec" ${A?'id="purchase"':''}><div class="tabs"><b>패키지</b><span>단과</span><span>모든 과정</span></div>
- <div class="cards">${product('컴퓨터활용능력 2급','105,000','72,000')}${product('컴활 2급 + ITQ 마스터','175,000','129,000')}</div>
- ${A?'<p style="color:#4b5563">장바구니는 다른 강의랑 일관성 때문에 나중에 한 번에 바꾸는 게 맞아. 그전까지 큰 버튼만 먼저 넣어도 눌러야 할 곳이 바로 보여.</p>':''}</section>
-
- <section class="sec ${A?'alt1':''}" ${A?'id="section-bg"':''}><h3 class="${A?'':'band'}">컴활 2급은 이런 분께 필요합니다</h3>
- <div class="grid4">${['취업 준비생','직장인 실무','자격증이 필요한 분','컴퓨터가 처음인 분'].map(x=>`<div class="mini reveal"><b>${x}</b><p>기초부터 차근차근, 시험에 나오는 것만 골라서 공부합니다.</p></div>`).join('')}</div>
- ${A?'<p style="color:#4b5563">제목 띠에만 색이 있던 걸 섹션 전체 배경으로 넓히면, 스크롤하다가도 여기서 얘기가 바뀌는구나 하고 바로 보여.</p>':''}</section>
-
- <section class="sec" ${A?'id="reviews"':''}><h3 class="${A?'':'band pink'}">생생한 컴활 합격 후기</h3>
- ${A?'<div class="rtabs"><button class="on" data-f="all">전체</button><button data-f="com2">컴활 2급</button><button data-f="itq">ITQ</button></div><p id="itqEmpty" style="display:none;color:#6b7280">ITQ 후기는 아직 없어. 생기면 여기 탭에 바로 붙이면 돼.</p>':''}
- ${review('대학생','짧은 기간에 핵심만 잡아서 한 번에 붙었어요.')}${review('육아 중 재취업 준비','아이 재우고 밤에 조금씩 봤는데 진도표가 있어서 따라가기 쉬웠어요.')}${review('예체능 대학생','컴퓨터를 잘 몰랐는데 설명이 쉬워서 실기까지 됐어요.')}
- <p class="plan">더 많은 합격후기</p>${A?'<p style="color:#4b5563">없는 후기를 만들 필요는 없어. 배지랑 합격 시기만 붙여두면 나중에 과정별로 나누기 쉬워져.</p>':''}</section>
-
- <section class="sec ${A?'alt2':''}" ${A?'id="scroll"':''}><h3 class="${A?'':'band lav'}">좋은 강의는 공부 시간을 줄일 수 있다!</h3>
- <div class="feat">${feat('적중률','자주 나오는 유형을 먼저 잡습니다.')}${feat('빠른 답변','질문게시판에 빠르게 답합니다.')}${feat('쉬운 설명','처음 보는 사람 기준으로 풀어줍니다.')}${feat('실무 예제','시험과 실무를 같이 챙깁니다.')}${feat('자막 제공','소리 없이도 복습할 수 있습니다.')}</div>
- <div class="yt" data-yt="${A?'facade':'embed'}"><i>▶</i><span>${A?'눌렀을 때 불러오는 영상':'유튜브 영상 (바로 불러옴)'}</span></div>
- ${A?'<p style="color:#4b5563">위 카드들은 오르내릴 때마다 다시 움직여. 지금 페이지는 한 번 보고 나면 멈춰 있어서 긴 페이지에서 금방 지루해지거든. 영상도 썸네일 눌렀을 때 불러오면 처음 열리는 속도가 달라져.</p>':''}</section>
-
- <section class="sec"><h3 class="${A?'':'band'}">어떻게? 공부 시간을 줄일 수 있는가?</h3>
- <div class="feat">${feat('학습계획표','날짜별로 뭘 볼지 정해져 있습니다.')}${feat('교재 구성','강의 순서와 교재가 맞습니다.')}${feat('강의 편집','군더더기 없이 핵심만 남겼습니다.')}${feat('언제 어디서나','모바일로도 이어서 봅니다.')}${feat('요약 제공','시험 직전 볼 요약이 있습니다.')}</div>
- <p class="plan">패키지 구성 보기</p></section>
-
- <section class="sec ${A?'alt3':''}"><h3 class="${A?'':'band pink'}">컴활 2급 담당강사</h3>
- <div class="mini reveal"><b>균쌤</b><p>컴활 강의 경력과 자격·교육 경력을 소개하는 자리입니다.</p></div>
- <p style="text-align:center"><b style="font-size:24px" data-count="1200000">0</b> 누적 재생수 · <b style="font-size:24px" data-count="85000">0</b> 구독자</p></section>
-
- <section class="sec"><h3 class="${A?'':'band'}">구성 비교</h3>
- <table><tr><th></th><th>유튜브 무료</th><th>필기 단과</th><th>실기 단과</th><th>패키지</th><th>Free Pass</th></tr>
- <tr><td>강의</td><td>일부</td><td>필기</td><td>실기</td><td>필기+실기</td><td>전 과정</td></tr>
- <tr><td>교재·요약</td><td>-</td><td>○</td><td>○</td><td>○</td><td>○</td></tr>
- <tr><td>질문 답변</td><td>-</td><td>○</td><td>○</td><td>○</td><td>○</td></tr></table></section>
-
- <section class="sec ${A?'alt1':''}"><h3 class="${A?'':'band lav'}">컴활 1급과 2급 중 나에게 맞는 강의는?</h3>
- <div class="cards"><div class="card reveal"><b>컴활 1급</b><p>가산점이 크고 범위가 넓습니다.</p></div><div class="card reveal"><b>컴활 2급</b><p>짧게 준비해 자격을 갖추기 좋습니다.</p></div></div>
- <p style="color:#4b5563">배울 기회가 더 많아지도록, 사회공헌 안내도 이 자리에 그대로 있어.</p></section>
-
- <section class="sec"><div class="tabs"><b>패키지</b><span>단과</span><span>모든 과정</span></div>
- <div class="cards">${product('컴퓨터활용능력 2급','105,000','72,000')}${product('컴활 2급 + ITQ 마스터','175,000','129,000')}</div></section>
-
- <section class="sec ${A?'alt2':''}"><h3 class="${A?'':'band pink'}">자주 묻는 질문</h3>
- ${[['교재는 따로 구입해야 하나요?','네, 교재는 별도 구입입니다. 강의 화면에서도 내용을 확인할 수 있어요.'],['수강 기간은 얼마나 되나요?','패키지마다 다르며 상품 페이지에서 확인할 수 있습니다.'],['모바일로 볼 수 있나요?','네, 모바일에서도 이어서 수강할 수 있습니다.']].map(x=>`<div class="faq"><button type="button">${x[0]} +</button><p>${x[1]}</p></div>`).join('')}</section>
-
- <section class="sec" ${A?'id="notice"':''}><h3 class="${A?'':'band'}">유의사항</h3>
- ${A?`<div class="summary"><b>핵심만 먼저</b><ul><li>수강 기간과 연장 조건 확인</li><li>환불은 법령과 규정에 따라 처리</li><li>기기·동시 접속 제한 있음</li></ul></div>
- ${noticeItems.map((x,i)=>`<div class="nitem ${i===3?'refund':''}"><h4>${'①②③④⑤⑥⑦'[i]} ${x[0]}</h4><p>${x[1]}</p></div>`).join('')}
- <p style="color:#4b5563">법조항이라 접기 어렵다는 거 이해해. 펼친 채로 요약이랑 소제목만 넣어줘도 훨씬 덜 부담스러워 보여.</p>`
- :noticeItems.map((x,i)=>`<div class="notice"><p>${'①②③④⑤⑥⑦'[i]} ${x[0]} — ${x[1]} 자세한 내용은 상품 페이지와 학원 규정을 확인해 주세요. 수강 신청 전 반드시 읽어보시기 바랍니다.</p></div>`).join('')}
- </section>
- <div class="foot">합격다드림 · 사업자 정보와 고객센터 안내가 들어가는 자리입니다.<br>수정하면 또 보여줘, 같이 봐줄게.</div>
- ${A?'<div class="stickybar" id="stickyBar"><div class="p"><s>₩105,000</s><br><b>₩72,000</b> 컴활 2급 패키지</div><a href="#" onclick="return false">바로 수강신청</a></div>':'<button class="topbtn" type="button" onclick="this.closest(\'.pane\').scrollTo({top:0,behavior:\'smooth\'})">TOP</button>'}
- </div>`;
-}
-const before=document.getElementById('paneBefore'),after=document.getElementById('paneAfter');
-before.innerHTML=site(false);after.innerHTML=site(true);
-// anchors for design/performance/priority/modal point into right pane sections
-after.querySelector('.yt').id='performance';
-const modal=document.getElementById('modal');let lastFocus=null;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
- if(b.dataset.plan==='modal'){lastFocus=b;modal.showModal();document.body.style.overflow='hidden';const bar=document.getElementById('stickyBar');if(bar)bar.style.display='none';}
- else toast('지금은 드라이브로 넘어가는 모습이야');
-}));
-function closeModal(){modal.close();document.body.style.overflow='';const bar=document.getElementById('stickyBar');if(bar)bar.style.display='flex';if(lastFocus)lastFocus.focus()}
-document.getElementById('planClose').addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-modal.addEventListener('cancel',()=>{document.body.style.overflow='';const bar=document.getElementById('stickyBar');if(bar)bar.style.display='flex'});
-document.querySelectorAll('.faq button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
-document.querySelectorAll('.rtabs button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.rtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- const f=b.dataset.f;document.getElementById('itqEmpty').style.display=f==='itq'?'block':'none';
- after.querySelectorAll('.review').forEach(r=>r.style.display=(f==='all'||r.dataset.course===f)?'':'none');
-}));
-document.querySelectorAll('.yt').forEach(y=>y.addEventListener('click',()=>toast(y.dataset.yt==='facade'?'눌렀을 때 영상을 불러오는 방식이야':'지금은 페이지 열릴 때 영상까지 같이 불러와')));
-// reveal: before once, after every entry
-function observe(pane,once){
- const io=new IntersectionObserver(es=>es.forEach(e=>{
-   if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.count)count(e.target);if(once)io.unobserve(e.target)}
-   else if(!once)e.target.classList.remove('in');
- }),{root:pane,threshold:.18});
- pane.querySelectorAll('.reveal,[data-count]').forEach(el=>io.observe(el));
-}
-function count(el){const target=+el.dataset.count,start=performance.now();const tick=n=>{const p=Math.min((n-start)/1100,1);el.textContent=Math.round(target*p).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
-observe(before,true);observe(after,false);
-// sync scroll (proportional)
-let sync=true,lock=false;
-function link(src,dst){src.addEventListener('scroll',()=>{if(!sync||lock)return;lock=true;const r=src.scrollTop/Math.max(1,src.scrollHeight-src.clientHeight);dst.scrollTop=r*(dst.scrollHeight-dst.clientHeight);requestAnimationFrame(()=>lock=false)})}
-link(before,after);link(after,before);
-const syncBtn=document.getElementById('syncBtn');
-syncBtn.addEventListener('click',()=>{sync=!sync;syncBtn.classList.toggle('on',sync);syncBtn.textContent=sync?'같이 스크롤':'따로 스크롤'});
-document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('[data-show]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- const v=b.dataset.show;
- document.getElementById('colBefore').classList.toggle('hide',v==='after');
- document.getElementById('colAfter').classList.toggle('hide',v==='before');
- document.querySelector('.split').style.gridTemplateColumns=v==='both'?'':'1fr';
-}));
+(function(){
+ var L=document.getElementById('left'),R=document.getElementById('right'),syncing=false;
+ function ratio(w){var d=w.document.documentElement;var max=d.scrollHeight-w.innerHeight;return max>0?w.scrollY/max:0;}
+ function apply(w,r){var d=w.document.documentElement;var max=d.scrollHeight-w.innerHeight;w.scrollTo(0,r*Math.max(max,0));}
+ function bind(src,dst){
+   src.addEventListener('load',function(){
+     src.contentWindow.addEventListener('scroll',function(){
+       if(syncing)return;syncing=true;
+       apply(dst.contentWindow,ratio(src.contentWindow));
+       requestAnimationFrame(function(){syncing=false;});
+     },{passive:true});
+   });
+ }
+ bind(L,R);bind(R,L);
+})();
 </script></body></html>
