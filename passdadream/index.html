@@ -46,8 +46,8 @@ dialog{width:min(760px,94vw);max-height:90dvh;border:0;border-radius:18px;paddin
 <div class="intro" id="overview">
 <h1>컴활 2급 상세페이지 보고</h1>
 <p>봤어. v2 확실히 풍성해졌더라. 여기까지 만든 거 자체가 일이었을 텐데 고생했어. 지금 만든 걸 뒤집자는 얘기는 아니고, 네 페이지 모습을 왼쪽에 그대로 재현해두고 오른쪽에는 같은 페이지에 내가 말한 것만 적용해봤어. 두 쪽을 같이 스크롤하면서 비교해봐. 버튼이랑 모달은 직접 눌러보고, 스크롤 액션은 오르내려보면 차이가 보여.</p>
-<p>한마디로 방향은 이거야. 배경은 차분하게, 버튼만 진하게. 내용은 이미 충분하니까 읽는 순서랑 구매 동선만 잡으면 돼.</p>
-<div class="controls">
+<p id="design">한마디로 방향은 이거야. 배경은 차분하게, 버튼만 진하게. 내용은 이미 충분하니까 읽는 순서랑 구매 동선만 잡으면 돼.</p>
+<div class="controls" id="priority">
 <button id="syncBtn" class="on" type="button">같이 스크롤</button>
 <button data-show="both" class="on" type="button">반반 보기</button>
 <button data-show="before" type="button">지금 페이지만</button>
@@ -59,7 +59,7 @@ dialog{width:min(760px,94vw);max-height:90dvh;border:0;border-radius:18px;paddin
 <div class="col" id="colAfter"><h2>이렇게 바꾸면 <span>같은 페이지에 수정만 적용</span></h2><div class="pane" id="paneAfter"></div></div>
 </div>
 <div class="toast" id="toast"></div>
-<dialog id="planModal" aria-labelledby="planTitle"><div class="mbar"><strong id="planTitle">학습계획표</strong><button class="mclose" id="planClose" aria-label="닫기">×</button></div>
+<dialog id="modal" aria-labelledby="planTitle"><div class="mbar"><strong id="planTitle">학습계획표</strong><button class="mclose" id="planClose" aria-label="닫기">×</button></div>
 <div class="mbody"><table><tr><th>주차</th><th>필기</th><th>실기</th></tr><tr><td>1주</td><td>컴퓨터 일반</td><td>엑셀 기본</td></tr><tr><td>2주</td><td>스프레드시트</td><td>함수·차트</td></tr><tr><td>3주</td><td>기출 풀이</td><td>모의고사</td></tr><tr><td>4주</td><td>오답 정리</td><td>실전 연습</td></tr></table>
 <p style="color:#4b5563;line-height:1.7">이렇게 같은 페이지에서 뜨면 다른 주소로 넘어가는 느낌이 없어. 모바일에서도 표라서 글자가 작아지지 않고.</p></div></dialog>
 
@@ -131,7 +131,7 @@ const before=document.getElementById('paneBefore'),after=document.getElementById
 before.innerHTML=site(false);after.innerHTML=site(true);
 // anchors for design/performance/priority/modal point into right pane sections
 after.querySelector('.yt').id='performance';
-const modal=document.getElementById('planModal');let lastFocus=null;
+const modal=document.getElementById('modal');let lastFocus=null;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
  if(b.dataset.plan==='modal'){lastFocus=b;modal.showModal();document.body.style.overflow='hidden';const bar=document.getElementById('stickyBar');if(bar)bar.style.display='none';}
