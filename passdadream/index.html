@@ -102,11 +102,11 @@ a{color:var(--blue)}
 <h1>합격다드림 상세페이지,<br>이렇게 바꾸면 어떨까</h1>
 <p class="muted">컴퓨터활용능력 2급 상세페이지 v2를 보고, 말로만 설명하면 감이 안 올 것 같아서 실제로 움직이는 예시로 만들었어. 아래 데모들은 전부 이 페이지 안에서 직접 눌러보고 스크롤해볼 수 있어. 지금 페이지 맨 아래에 붙어 있는 하단 고정 바도 그 예시 중 하나야.</p>
 <nav class="toc">
-<a href="#verdict">총평</a><a href="#design">디자인 방향</a><a href="#bg">섹션 배경</a><a href="#buy">구매 동선</a><a href="#motion">스크롤 액션</a><a href="#notice">유의사항</a><a href="#review">후기</a><a href="#modal-demo">학습계획표 모달</a><a href="#speed">속도</a><a href="#priority">우선순위</a>
+<a href="#overview">총평</a><a href="#design">디자인 방향</a><a href="#section-bg">섹션 배경</a><a href="#purchase">구매 동선</a><a href="#scroll">스크롤 액션</a><a href="#notice">유의사항</a><a href="#reviews">후기</a><a href="#modal">학습계획표 모달</a><a href="#performance">속도</a><a href="#priority">우선순위</a>
 </nav>
 </div></header>
 
-<section class="sec-white" id="verdict"><div class="inner narrow">
+<section class="sec-white" id="overview"><div class="inner narrow">
 <h2>전문가 총평 — 증거는 풍성한데, 눌러야 할 곳이 안 보여</h2>
 <p>먼저 좋은 얘기부터. v2는 v1보다 확실히 풍성해졌어. 본문 폭이 하나로 맞아서 들쭉날쭉한 느낌이 사라졌고, 후기·강점·공부 방법·강사·비교표까지 순서도 자연스러워. 이 페이지는 사실 '긴 상세페이지'가 아니라 <strong>신뢰를 쌓아서 신청으로 이어주는 전환 페이지</strong>인데, 신뢰 증거(후기, 강사 경력, 유튜브 수치, 비교표)는 이미 충분히 갖춰져 있어.</p>
 <p>문제는 그다음이야. 마음이 움직인 사람이 눌러야 할 곳이 안 보여. 수강신청은 이미지 속에 그려진 그림이라 눌리는 건지 한눈에 안 들어오고, 실제 버튼은 높이 25px짜리 작은 장바구니뿐이고, 긴 본문 중간에는 가격도 버튼도 없어. 파스텔 색이 제목 띠와 카드 여기저기 흩어져 있어서 정작 결정 지점이 튀지 않는 것도 같은 문제야.</p>
@@ -126,7 +126,7 @@ a{color:var(--blue)}
 </div>
 </div></section>
 
-<section class="sec-white" id="bg"><div class="inner narrow">
+<section class="sec-white" id="section-bg"><div class="inner narrow">
 <h2>1. 섹션 배경 — 제목 띠만 색 vs 전체 폭 배경</h2>
 <p>v2는 제목 띠와 카드에만 파스텔이 들어가 있어서, 스크롤을 쭉 내리면 어디서 얘기가 바뀌는지 잘 안 보여. 홈처럼 섹션 전체 배경을 번갈아 깔면, 안쪽 폭은 지금처럼 유지하면서도 구분이 확 살아나. 아래 토글로 비교해봐.</p>
 <div class="toggle-row" role="group" aria-label="배경 방식 비교">
@@ -142,7 +142,7 @@ a{color:var(--blue)}
 <div class="why"><strong>왜 이렇게?</strong> 배경이 구분을 맡으면 제목 띠 색을 뺄 수 있고, 화면 전체가 차분해져서 버튼이 더 튀어. 적용은 섹션 래퍼에 배경색을 깔고 안쪽만 <code>max-width:1080px; margin:0 auto; padding:72px 20px</code>로 잡으면 돼. 배경 색 3개(흰색, 연파랑 #EEF4FF, 연분홍 #FFF1F4)만 정해서 번갈아 쓰면 끝이야.</div>
 </div></section>
 
-<section class="sec-blue" id="buy"><div class="inner narrow">
+<section class="sec-blue" id="purchase"><div class="inner narrow">
 <h2>2. 구매 동선 — 그림 버튼 vs 큰 버튼 + 하단 고정 바</h2>
 <p>가격이 첫 화면에 잘 보이는 건 좋아. 그런데 수강신청이 이미지 속 그림이라 클릭되는 건지 한눈에 안 들어오고, 실제 구매까지는 상품 페이지를 거쳐 장바구니를 눌러야 해. 장바구니를 다른 강의와 일관성 때문에 나중에 한 번에 바꾸는 건 이해해. 그전까지는 장바구니 버튼을 건드리지 않고, 큰 수강신청 버튼과 하단 고정 바만 먼저 넣으면 동선이 확 좋아져.</p>
 <div class="grid grid2">
@@ -170,7 +170,7 @@ a{color:var(--blue)}
 <div class="hold"><strong>보류 존중:</strong> 장바구니 일괄 변경은 나중에. 그때 바로구매(장바구니 거치지 않고 결제 직행)까지 같이 넣으면 돼. WooCommerce면 상품 ID 기준 링크와 결제 리다이렉트 설정으로 가능해. 그전까지 큰 버튼은 상품 페이지로만 연결해도 충분해.</div>
 </div></section>
 
-<section class="sec-white" id="motion"><div class="inner narrow">
+<section class="sec-white" id="scroll"><div class="inner narrow">
 <h2>3. 스크롤 액션 — 지나갈 때마다 다시 재생</h2>
 <p>지금은 페이드인이 처음 내려갈 때 한 번만 재생되고, 다시 올라가거나 재차 지나갈 때는 새로고침 전까지 멈춰 있어. 긴 페이지라 오르내릴 일이 많은데 액션이 한 번으로 끝나니 금방 지루해져. 아래 데모는 스크롤해서 지나갔다가 다시 돌아오면 매번 재생돼. 직접 오르내려봐.</p>
 <div class="grid grid3 stagger" data-reveal>
@@ -207,7 +207,7 @@ a{color:var(--blue)}
 <div class="why"><strong>왜 이렇게?</strong> '읽지 않아도 핵심은 보인다' 구조가 신뢰를 만들어. FAQ는 지금처럼 아코디언으로 접어두고, 유의사항만 이 방식으로 가면 돼.</div>
 </div></section>
 
-<section class="sec-white" id="review"><div class="inner narrow">
+<section class="sec-white" id="reviews"><div class="inner narrow">
 <h2>5. 합격 후기 — 과정 배지부터 붙여두기</h2>
 <p>ITQ 후기가 아직 없으면 없는 게 맞지, 만들 수는 없으니까. 대신 지금 후기에 과정 배지와 합격 시기를 붙여두면, 나중에 ITQ 후기가 생겼을 때 과정별 탭으로 나누기 쉬워져. 아래 탭은 나중 구조를 미리 보여주는 예시야 — 지금은 배지만 붙여도 충분해.</p>
 <div class="tabs" role="group" aria-label="과정별 후기 탭 예시">
@@ -216,7 +216,7 @@ a{color:var(--blue)}
 <button class="toggle-btn" aria-pressed="false" data-filter="1급">컴활 1급</button>
 <button class="toggle-btn" aria-pressed="false" data-filter="ITQ">ITQ</button>
 </div>
-<div class="grid grid3" id="reviews">
+<div class="grid grid3" id="review-grid">
 <div class="card" data-course="2급"><span class="review-badge">컴활 2급</span><span class="review-when">2026년 합격</span><p style="margin-top:10px">대학생 후기 예시. 배지가 있으면 어느 과정 후기인지 바로 보여.</p></div>
 <div class="card" data-course="2급"><span class="review-badge">컴활 2급</span><span class="review-when">2026년 합격</span><p style="margin-top:10px">육아 중 재취업 준비 후기 예시. 합격 시기가 있으면 최근 후기라는 신뢰가 생겨.</p></div>
 <div class="card" data-course="2급"><span class="review-badge">컴활 2급</span><span class="review-when">2026년 합격</span><p style="margin-top:10px">예체능 대학생 후기 예시. ITQ 탭을 눌러보면 아직 후기가 없다는 안내가 떠.</p></div>
@@ -224,14 +224,14 @@ a{color:var(--blue)}
 <p class="muted small" id="review-empty" hidden>이 과정 후기는 아직 없어요. 후기가 생기면 이 자리에 바로 붙일 수 있는 구조예요.</p>
 </div></section>
 
-<section class="sec-teal" id="modal-demo"><div class="inner narrow">
+<section class="sec-teal" id="modal"><div class="inner narrow">
 <h2>6. 학습계획표 모달 — 현재 창도 새창도 아닌, 같은 페이지에서</h2>
 <p>버튼을 누르면 현재 창에서 다른 주소로 넘어가는 것도, 새창으로 뜨는 것도 어색해. 같은 페이지 위에 모달로 뜨는 게 자연스러워. 다만 모바일에서는 상단 바에 제목과 버튼이 한 줄로 몰리면 눌리고, A4 계획표 이미지를 모바일 폭에 맞추면 글자가 너무 작아져. 그래서 제목은 줄이고, 닫기 버튼은 44px 이상 크게, 계획표는 이미지 대신 반응형 표로 만드는 게 기준이야. 아래 버튼을 눌러봐 — 모달이 열리면 하단 고정 바가 숨는 것도 같이 확인해봐.</p>
 <button class="btn btn-primary" id="open-plan" type="button">학습계획표 보기</button>
 <div class="why"><strong>체크 포인트:</strong> 닫기 버튼 44×44px, 열렸을 때 뒤 페이지 스크롤 잠금, Esc와 배경 클릭으로 닫기, 닫으면 버튼으로 포커스 복귀. 모바일에서는 인쇄·저장 버튼을 아이콘으로 줄이거나 숨겨서 상단 바가 눌리지 않게 해.</div>
 </div></section>
 
-<section class="sec-white" id="speed"><div class="inner narrow">
+<section class="sec-white" id="performance"><div class="inner narrow">
 <h2>7. 속도 — webp가 안 돼도 할 수 있는 것</h2>
 <p>webp는 워드프레스 버전이 낮아서 처리가 안 된다는 거 이해해. 다시 해본다고 했으니, 순서는 이렇게 잡으면 돼. 워드프레스 5.8부터 webp가 기본 지원이라 버전 확인이 먼저고, 낮으면 허용 목록에 webp를 추가하는 필터 한 줄로 업로드가 될 수도 있어. 그래도 안 되면 밖에서 변환해서 파일로 올리고 주소를 직접 넣는 방법도 있어.</p>
 <p>그전까지 버전과 무관하게 가능한 게 두 가지야. 첫째, 이미지 jpg 품질 80 재압축과 표시 폭 2배까지만 리사이즈, 그리고 <code>loading="lazy"</code>로 화면 밖 이미지는 늦게 불러오기. 참고: <a href="https://web.dev/articles/lazy-loading-images" target="_blank" rel="noopener">web.dev 이미지 lazy loading</a>. 둘째, 유튜브 임베드는 썸네일과 재생 버튼만 먼저 보여주고 클릭할 때 불러오는 facade 방식 — 초기 로딩에서 유튜브 스크립트 수백 KB가 빠져서 체감 속도가 확 달라져. 참고: <a href="https://github.com/paulirish/lite-youtube-embed" target="_blank" rel="noopener">lite-youtube-embed</a>. 아래가 그 데모야, 눌러보기 전에는 유튜브를 불러오지 않아.</p>
@@ -305,7 +305,7 @@ document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
 const empty=document.getElementById('review-empty');
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
 document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-let shown=0;document.querySelectorAll('#reviews .card').forEach(c=>{const ok=btn.dataset.filter==='all'||c.dataset.course===btn.dataset.filter;c.hidden=!ok;if(ok)shown++;});
+let shown=0;document.querySelectorAll('#review-grid .card').forEach(c=>{const ok=btn.dataset.filter==='all'||c.dataset.course===btn.dataset.filter;c.hidden=!ok;if(ok)shown++;});
 empty.hidden=shown>0;
 }));
 // 모달
