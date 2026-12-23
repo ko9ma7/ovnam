@@ -9,14 +9,32 @@ body{display:flex;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system
 .pane+.pane{border-left:3px solid #15364e}
 .label{flex:0 0 auto;padding:8px 14px;background:#15364e;color:#fff;font-size:14px;font-weight:800}
 .pane:last-child .label{background:#f06423}
-iframe{flex:1;width:100%;border:0}
+.frame-wrap{flex:1;position:relative;overflow:hidden}
+iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
 @media(max-width:760px){body{flex-direction:column}.pane{flex:1 1 50%}.pane+.pane{border-left:0;border-top:3px solid #15364e}}
 </style></head><body>
-<div class="pane"><div class="label">지금 페이지</div><iframe id="left" src="original.html" title="지금 페이지"></iframe></div>
-<div class="pane"><div class="label">이렇게 바꾸면</div><iframe id="right" src="changed.html" title="이렇게 바꾸면"></iframe></div>
+<div class="pane"><div class="label">지금 페이지</div><div class="frame-wrap"><iframe id="left" src="original.html" title="지금 페이지"></iframe></div></div>
+<div class="pane"><div class="label">이렇게 바꾸면</div><div class="frame-wrap"><iframe id="right" src="changed.html" title="이렇게 바꾸면"></iframe></div></div>
 <script>
 (function(){
- var L=document.getElementById('left'),R=document.getElementById('right'),syncing=false;
+ var DESIGN_W=1280;
+ var frames=[document.getElementById('left'),document.getElementById('right')];
+ function fit(){
+   frames.forEach(function(f){
+     var wrap=f.parentElement,w=wrap.clientWidth,h=wrap.clientHeight;
+     if(w>=DESIGN_W||w<600){
+       f.style.width=w+'px';f.style.height=h+'px';f.style.transform='none';
+     }else{
+       var s=w/DESIGN_W;
+       f.style.width=DESIGN_W+'px';f.style.height=(h/s)+'px';
+       f.style.transform='scale('+s+')';
+     }
+   });
+ }
+ fit();window.addEventListener('resize',fit);
+ frames.forEach(function(f){f.addEventListener('load',fit);});
+
+ var L=frames[0],R=frames[1],syncing=false;
  function ratio(w){var d=w.document.documentElement;var max=d.scrollHeight-w.innerHeight;return max>0?w.scrollY/max:0;}
  function apply(w,r){var d=w.document.documentElement;var max=d.scrollHeight-w.innerHeight;w.scrollTo(0,r*Math.max(max,0));}
  function bind(src,dst){
