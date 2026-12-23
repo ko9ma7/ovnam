@@ -1759,4 +1759,116 @@ body.page-id-78438 iframe[src*="youtube.com/embed/"]{width:100%;aspect-ratio:16/
 .vc_tta-panels,.vc_tta-panel,.vc_tta-panel-body{height:auto!important;overflow:visible!important}
 .cmp-big-cta{clear:both}
 </style>
-<script>document.querySelectorAll('[data-dd2-motion="ready"]').forEach(function(e){e.setAttribute("data-dd2-motion","played")});</script></body></html>
+<script>document.querySelectorAll('[data-dd2-motion="ready"]').forEach(function(e){e.setAttribute("data-dd2-motion","played")});</script>
+<style id="cmp-polish-v2">
+html{scroll-behavior:auto}
+body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+#content .vc_row.dd2{max-width:1170px;margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}
+header,footer,#footerbottom{max-width:1170px;margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}
+footer{border-top:1px solid #e6edf3;margin-top:40px;padding-top:28px;padding-bottom:20px;color:#555;font-size:14px}
+#footerbottom{padding-top:16px;padding-bottom:28px;color:#777;font-size:13px}
+footer img,#footerbottom img{vertical-align:middle}
+.woocommerce ul.products li.product{border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(21,54,78,.06)}
+.woocommerce-loop-product__title{font-size:16px;line-height:1.45}
+.vc_tta-panels{border-radius:0 0 14px 14px}
+img.cmp-broken{display:none!important}
+.dd2-neo-scene:empty,.dd2-real-media:empty{display:none!important}
+figure.dd2-neo-scene{margin:14px 0}
+figure.dd2-neo-scene iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px;display:block;background:#0f2438}
+/* 원본 등장 액션 유지: 강제 표시를 걷고 IO로 재생, 못 보면 안전망 */
+html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion="ready"]{opacity:0!important;transform:translateY(18px)!important;transition:opacity .65s ease,transform .65s ease!important;animation:none!important}
+html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion="played"],
+html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion="playing"]{opacity:1!important;visibility:visible!important;transform:none!important;transition:opacity .65s ease,transform .65s ease!important}
+@media (prefers-reduced-motion:reduce){html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion]{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+<script id="cmp-common-js">
+(function(){
+ // 깨진 이미지 제거/대체
+ document.querySelectorAll('img').forEach(function(im){
+   function bad(){ if(im.src.indexOf('sorisaem')>-1){var s=document.createElement('span');s.textContent='삼성소리샘복지관';s.style.cssText='display:inline-block;padding:10px 18px;border:1px solid #d9e6ef;border-radius:10px;font-weight:700;color:#24426f;background:#fff';im.replaceWith(s);} else im.classList.add('cmp-broken'); }
+   im.addEventListener('error',bad);
+   if(im.complete&&im.naturalWidth===0&&im.src)bad();
+ });
+ // 원본 등장 액션: 보이면 played, 지나간 것도 played, 안전망 타이머
+ var els=[].slice.call(document.querySelectorAll('[data-dd2-motion="ready"]'));
+ function reveal(el){el.setAttribute('data-dd2-motion','played');}
+ if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting||en.boundingClientRect.top<0){reveal(en.target);io.unobserve(en.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+   els.forEach(function(el){io.observe(el);});
+ }else els.forEach(reveal);
+ setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)reveal(el);});},2500);
+})();
+</script>
+
+<style id="cmp-changed-v2">
+/* 섹션 배경: JS가 모든 섹션에 교대로 입힌다. 안쪽 카드는 흰 카드로 정리해 끊김 방지 */
+#content .vc_row.dd2{padding-top:38px;padding-bottom:38px}
+.dd2-editorial-point,.dd2-edit-review,.dd2-card{background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(21,54,78,.07);padding:22px}
+.cmp-tag{display:inline-flex;align-items:center;gap:5px;margin:0 0 10px;padding:3px 10px 3px 7px;background:#fff3ea;color:#c24e12;border:1px solid #f6c9a8;border-radius:999px;font-size:12px;font-weight:800;line-height:1.4;vertical-align:middle}
+.cmp-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:#f06423;flex:0 0 auto}
+.cmp-tag-inline{margin:0 0 0 8px}
+.cmp-big-cta{white-space:nowrap;word-break:keep-all;padding:16px 10px!important;font-size:18px!important;line-height:1.2}
+#cmp-fixedbar{background:#fff!important;padding:10px max(18px,calc((100vw - 1170px)/2 + 18px)) calc(10px + env(safe-area-inset-bottom))!important}
+#cmp-notice-summary ul{margin:8px 0 0;padding-left:20px}
+#cmp-notice-summary li{margin:4px 0}
+.dd2-edit-review{position:relative}
+.cmp-review-badge{position:absolute;top:14px;left:14px;z-index:3;margin:0!important;box-shadow:0 2px 8px rgba(21,54,78,.25)}
+#cmp-modal .box{inset:3% 3% calc(3% + 76px)}
+#cmp-modal .bar button{flex:0 0 auto;color:#15364e;font-weight:800;background:#ffe9db}
+.cmp-yt{overflow:hidden;padding:0;text-align:left}
+.cmp-yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp-yt::after{z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cmp-yt span{z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.8);max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script id="cmp-changed-js">
+document.addEventListener('DOMContentLoaded',function(){
+ function tag(text,inline){var s=document.createElement('span');s.className='cmp-tag'+(inline?' cmp-tag-inline':'');s.textContent='여기 봐봐 · '+text;return s;}
+ // 1. 모든 섹션 전체 폭 배경 교대
+ var secs=[].slice.call(document.querySelectorAll('#content .vc_row.dd2[id]'));
+ secs.forEach(function(sec,i){
+   var bg=(sec.id==='dd2-notice')?'#fff8ec':(i%2?'#eef5fb':'#ffffff');
+   sec.style.background=bg;sec.style.boxShadow='0 0 0 100vmax '+bg;sec.style.clipPath='inset(0 -100vmax)';
+ });
+ var fit=document.querySelector('#dd2-fit');
+ if(fit)fit.insertBefore(tag('섹션 배경을 전체 폭으로 번갈아'),fit.firstChild);
+ // 2. 큰 버튼 표식
+ document.querySelectorAll('.cmp-big-cta').forEach(function(b,i){if(i===0)b.parentNode.insertBefore(tag('큰 수강신청 버튼'),b);});
+ // 3. 고정 바 표식
+ var bar=document.getElementById('cmp-fixedbar');
+ if(bar){var p=bar.querySelector('.p');if(p)p.appendChild(tag('아래 고정 바',true));}
+ // 4. 유의사항 요약 불릿
+ var sum=document.getElementById('cmp-notice-summary');
+ if(sum){sum.innerHTML='<b>먼저 이것만 확인하세요.</b><ul><li>패키지 수강기간 150일, 단과 120일</li><li>교재는 추가 금액 없이 파일로 제공</li><li><b>환불은 결제일로부터 7일 이내, 2강 이하 수강 시</b> 가능</li></ul>';
+   sum.parentNode.insertBefore(tag('요약 박스 먼저'),sum);}
+ // 5. 후기 배지 표식 (배지는 CSS로 상단 알약)
+ var rev=document.querySelector('.dd2-edit-review');
+ if(rev)rev.parentNode.insertBefore(tag('후기에 과정 배지'),rev);
+ // 6. 모달 닫기/안내
+ var modal=document.getElementById('cmp-modal');
+ if(modal){var t=modal.querySelector('.bar span');if(t)t.textContent='학습계획표 — 페이지 안에서 바로 보기';
+   var btn=modal.querySelector('.bar button');if(btn)btn.textContent='× 닫기';btn.style.width='auto';btn.style.padding='0 14px';}
+ document.querySelectorAll('a[href*="drive.google.com/file/d/"]').forEach(function(a,i){
+   if(i===0)a.parentNode.insertBefore(tag('계획표는 모달로'),a);});
+ // 7. 유튜브 facade 재구성: 실제 썸네일 + 재생 가능 임베드
+ document.querySelectorAll('.cmp-yt').forEach(function(b){
+   // 기존 facade에는 id가 없으므로 제목으로 매칭 불가 → data 속성 없으면 원본 iframe 목록 순서 사용
+ });
+ var ytIds=['DmETfZNXyww','HzpjTiVt2b8'];
+ document.querySelectorAll('.cmp-yt').forEach(function(b,i){
+   var id=ytIds[i%ytIds.length];
+   var title=(b.querySelector('span')||{}).textContent||'유튜브 영상';
+   b.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><span>'+title+'</span>';
+   var nb=b.cloneNode(true);b.replaceWith(nb);
+   nb.addEventListener('click',function(){
+     var f=document.createElement('iframe');
+     f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&autoplay=1';
+     f.title=title;f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+     f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+     f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block';
+     nb.replaceWith(f);
+   });
+   if(i===0)nb.parentNode.insertBefore(tag('영상은 눌러야 불러오기'),nb);
+ });
+});
+</script>
+</body></html>

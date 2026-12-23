@@ -31,8 +31,8 @@ body[data-mode="changed"] .pane:first-child{display:none}
 <button type="button" data-set="changed">바꾼 모습만</button>
 </div>
 <div id="panes">
-<div class="pane"><div class="label">지금 페이지</div><div class="frame-wrap"><iframe id="top" src="original.html?v=20261223-170747" title="지금 페이지"></iframe></div></div>
-<div class="pane"><div class="label">이렇게 바꾸면</div><div class="frame-wrap"><iframe id="bottom" src="changed.html?v=20261223-170747" title="이렇게 바꾸면"></iframe></div></div>
+<div class="pane"><div class="label">지금 페이지</div><div class="frame-wrap"><iframe id="top" src="original.html?v=20261223-082531" title="지금 페이지"></iframe></div></div>
+<div class="pane"><div class="label">이렇게 바꾸면</div><div class="frame-wrap"><iframe id="bottom" src="changed.html?v=20261223-082531" title="이렇게 바꾸면"></iframe></div></div>
 </div>
 <script>
 (function(){
@@ -63,7 +63,10 @@ body[data-mode="changed"] .pane:first-child{display:none}
    });
  });
  fit();
- // 섹션 기준 동기화: 같은 id 섹션끼리 구간 진행률로 맞춘다
+
+ // 동기화: 사용자 입력이 리더를 정하고, 프로그램 스크롤은 토큰으로 구분해
+ // 에코를 무시한다. 잠금은 시간+위치로 풀려 한 번 풀려도 따로 놀지 않는다.
+ var leader=null, prog=new Map(), rafId=0, pendingSrc=null;
  function points(w){
    var doc=w.document,secs=doc.querySelectorAll('#content .vc_row.dd2[id]');
    var pts=[0],ids=[''];
@@ -74,27 +77,90 @@ body[data-mode="changed"] .pane:first-child{display:none}
  function mapY(srcW,dstW){
    var s=points(srcW),d=points(dstW),y=srcW.scrollY;
    var i=0;while(i<s.pts.length-2&&y>=s.pts[i+1])i++;
-   var span=s.pts[i+1]-s.pts[i],prog=span>0?(y-s.pts[i])/span:0;
-   prog=Math.max(0,Math.min(1,prog));
+   var span=s.pts[i+1]-s.pts[i],prog2=span>0?(y-s.pts[i])/span:0;
+   prog2=Math.max(0,Math.min(1,prog2));
    var j=d.ids.indexOf(s.ids[i]);if(j<0)j=Math.min(i,d.pts.length-2);
    var dspan=d.pts[j+1]-d.pts[j];
    var max=dstW.document.documentElement.scrollHeight-dstW.innerHeight;
-   return Math.max(0,Math.min(max,d.pts[j]+prog*dspan));
+   return Math.max(0,Math.min(max,d.pts[j]+prog2*dspan));
  }
- var expected=new Map();
- function bind(src,dst){
-   src.addEventListener('load',function(){
-     src.contentWindow.addEventListener('scroll',function(){
-       var m=document.body.dataset.mode;
-       if(m==='orig'||m==='changed')return;
-       var w=src.contentWindow;
-       if(expected.has(w)&&Math.abs(w.scrollY-expected.get(w))<3){expected.delete(w);return;}
-       var ty=mapY(w,dst.contentWindow);
-       expected.set(dst.contentWindow,ty);
-       dst.contentWindow.scrollTo(0,ty);
+ function syncFrom(src){
+   var m=document.body.dataset.mode;
+   if(m==='orig'||m==='changed')return;
+   var dst=(src===L?R:L);
+   if(!src.contentWindow||!dst.contentWindow)return;
+   var ty=mapY(src.contentWindow,dst.contentWindow);
+   prog.set(dst.contentWindow,{y:ty,t:Date.now()});
+   dst.contentWindow.scrollTo(0,ty);
+ }
+ function schedule(src){
+   pendingSrc=src;
+   if(rafId)return;
+   rafId=requestAnimationFrame(function(){rafId=0;if(pendingSrc)syncFrom(pendingSrc);});
+ }
+ function isProg(w){
+   var e=prog.get(w);if(!e)return false;
+   if(Math.abs(w.scrollY-e.y)<4){prog.delete(w);return true;}
+   if(Date.now()-e.t>250){prog.delete(w);return false;}
+   return true;
+ }
+ function bind(frame){
+   frame.addEventListener('load',function(){
+     var w=frame.contentWindow,doc=w.document;
+     ['wheel','touchstart','touchmove','keydown','pointerdown'].forEach(function(ev){
+       w.addEventListener(ev,function(){leader=frame;prog.delete(w);},{passive:true});
+     });
+     w.addEventListener('scroll',function(){
+       if(isProg(w))return;
+       if(leader&&leader!==frame&&Date.now()-(leader._t||0)<80)return;
+       leader=frame;leader._t=Date.now();
+       schedule(frame);
      },{passive:true});
+     // 탭/FAQ 동기화
+     doc.addEventListener('click',function(e){
+       var other=(frame===L?R:L),od=other.contentWindow&&other.contentWindow.document;
+       if(!od)return;
+       var tab=e.target.closest&&e.target.closest('.vc_tta-tab a');
+       if(tab){
+         var href=tab.getAttribute('href')||'',hash=href.indexOf('#')>-1?href.slice(href.indexOf('#')):'';
+         var tabs=[].slice.call(doc.querySelectorAll('.vc_tta-tab a'));
+         var idx=tabs.indexOf(tab);
+         var otabs=[].slice.call(od.querySelectorAll('.vc_tta-tab a'));
+         var ot=otabs[idx];
+         if(ot&&hash){
+           var op=od.querySelector(hash);
+           if(op){var otc=op.closest('.vc_tta-tabs');
+             otc.querySelectorAll('.vc_tta-panel').forEach(function(x){x.classList.remove('vc_active');});
+             op.classList.add('vc_active');
+             otc.querySelectorAll('.vc_tta-tab').forEach(function(x){x.classList.remove('vc_active');});
+             ot.parentElement.classList.add('vc_active');}
+         }
+         leader=frame;
+         setTimeout(function(){syncFrom(frame);},60);
+         setTimeout(function(){syncFrom(frame);},350);
+         return;
+       }
+       var tg=e.target.closest&&e.target.closest('.vc_toggle_title');
+       if(tg){
+         var list=[].slice.call(doc.querySelectorAll('.vc_toggle_title'));
+         var i2=list.indexOf(tg);
+         var olist=[].slice.call(od.querySelectorAll('.vc_toggle_title'));
+         setTimeout(function(){if(olist[i2])olist[i2].parentElement.classList.toggle('vc_toggle_active',tg.parentElement.classList.contains('vc_toggle_active'));},0);
+         leader=frame;
+         setTimeout(function(){syncFrom(frame);},60);
+       }
+     },true);
    });
  }
- bind(L,R);bind(R,L);
+ bind(L);bind(R);
+ // 모드 전환 후 재동기
+ document.querySelectorAll('#toolbar button').forEach(function(b){
+   b.addEventListener('click',function(){
+     setTimeout(function(){fit();syncFrom(leader||L);},80);
+     setTimeout(function(){syncFrom(leader||L);},400);
+   });
+ });
+ window.addEventListener('resize',function(){setTimeout(function(){syncFrom(leader||L);},120);});
+
 })();
 </script></body></html>

@@ -1666,4 +1666,44 @@ body.page-id-78438 iframe[src*="youtube.com/embed/"]{width:100%;aspect-ratio:16/
 .vc_tta-panels,.vc_tta-panel,.vc_tta-panel-body{height:auto!important;overflow:visible!important}
 .cmp-big-cta{clear:both}
 </style>
-<script>document.querySelectorAll('[data-dd2-motion="ready"]').forEach(function(e){e.setAttribute("data-dd2-motion","played")});</script></body></html>
+<script>document.querySelectorAll('[data-dd2-motion="ready"]').forEach(function(e){e.setAttribute("data-dd2-motion","played")});</script>
+<style id="cmp-polish-v2">
+html{scroll-behavior:auto}
+body{word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+#content .vc_row.dd2{max-width:1170px;margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}
+header,footer,#footerbottom{max-width:1170px;margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}
+footer{border-top:1px solid #e6edf3;margin-top:40px;padding-top:28px;padding-bottom:20px;color:#555;font-size:14px}
+#footerbottom{padding-top:16px;padding-bottom:28px;color:#777;font-size:13px}
+footer img,#footerbottom img{vertical-align:middle}
+.woocommerce ul.products li.product{border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(21,54,78,.06)}
+.woocommerce-loop-product__title{font-size:16px;line-height:1.45}
+.vc_tta-panels{border-radius:0 0 14px 14px}
+img.cmp-broken{display:none!important}
+.dd2-neo-scene:empty,.dd2-real-media:empty{display:none!important}
+figure.dd2-neo-scene{margin:14px 0}
+figure.dd2-neo-scene iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px;display:block;background:#0f2438}
+/* 원본 등장 액션 유지: 강제 표시를 걷고 IO로 재생, 못 보면 안전망 */
+html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion="ready"]{opacity:0!important;transform:translateY(18px)!important;transition:opacity .65s ease,transform .65s ease!important;animation:none!important}
+html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion="played"],
+html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion="playing"]{opacity:1!important;visibility:visible!important;transform:none!important;transition:opacity .65s ease,transform .65s ease!important}
+@media (prefers-reduced-motion:reduce){html html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion]{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+<script id="cmp-common-js">
+(function(){
+ // 깨진 이미지 제거/대체
+ document.querySelectorAll('img').forEach(function(im){
+   function bad(){ if(im.src.indexOf('sorisaem')>-1){var s=document.createElement('span');s.textContent='삼성소리샘복지관';s.style.cssText='display:inline-block;padding:10px 18px;border:1px solid #d9e6ef;border-radius:10px;font-weight:700;color:#24426f;background:#fff';im.replaceWith(s);} else im.classList.add('cmp-broken'); }
+   im.addEventListener('error',bad);
+   if(im.complete&&im.naturalWidth===0&&im.src)bad();
+ });
+ // 원본 등장 액션: 보이면 played, 지나간 것도 played, 안전망 타이머
+ var els=[].slice.call(document.querySelectorAll('[data-dd2-motion="ready"]'));
+ function reveal(el){el.setAttribute('data-dd2-motion','played');}
+ if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting||en.boundingClientRect.top<0){reveal(en.target);io.unobserve(en.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+   els.forEach(function(el){io.observe(el);});
+ }else els.forEach(reveal);
+ setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)reveal(el);});},2500);
+})();
+</script>
+</body></html>
