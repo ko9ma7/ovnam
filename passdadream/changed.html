@@ -1578,10 +1578,68 @@ body.page-id-78438 .dd2-editorial-point .dd2-point-body{opacity:1!important;anim
 
 <script>
 document.addEventListener('click',function(e){
- var t=e.target.closest('.vc_tta-tab a'); if(t){var href=t.getAttribute('href')||''; if(href[0]==='#'){var p=document.querySelector(href); if(p){e.preventDefault(); var tabs=p.closest('.vc_tta-tabs'); tabs.querySelectorAll('.vc_tta-panel').forEach(function(x){x.classList.remove('vc_active')}); p.classList.add('vc_active'); tabs.querySelectorAll('.vc_tta-tab').forEach(function(x){x.classList.remove('vc_active')}); t.parentElement.classList.add('vc_active');}}}
+ var t=e.target.closest('.vc_tta-tab a'); if(t){var href=t.getAttribute('href')||''; var hash=href.indexOf('#')>-1?href.slice(href.indexOf('#')):''; if(hash){var p=document.querySelector(hash); if(p){e.preventDefault(); var tabs=p.closest('.vc_tta-tabs'); tabs.querySelectorAll('.vc_tta-panel').forEach(function(x){x.classList.remove('vc_active')}); p.classList.add('vc_active'); tabs.querySelectorAll('.vc_tta-tab').forEach(function(x){x.classList.remove('vc_active')}); t.parentElement.classList.add('vc_active');}}}
  var tg=e.target.closest('.vc_toggle_title'); if(tg){tg.parentElement.classList.toggle('vc_toggle_active');}
 });
-</script><style id="cmp-changed">
+</script><style id="cmp-base-layout">
+/* 원본 사이트 외부 CSS가 봇 차단 챌린지(HTML)로 돌아와 그리드가 사라진 상태라,
+   비교 페이지 표시용으로 기본 레이아웃만 자체 구현해 복원한다. */
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:#333;line-height:1.6}
+img{max-width:100%;height:auto}
+a{color:#24426f}
+.container{width:min(calc(100% - 36px),1170px);margin-left:auto;margin-right:auto}
+.row{display:flex;flex-wrap:wrap;margin-left:-15px;margin-right:-15px}
+.vc_row{display:flex;flex-wrap:wrap;margin-left:-15px;margin-right:-15px}
+.vc_column_container,.row>[class*="col-"]{width:100%;padding-left:15px;padding-right:15px;min-width:0}
+.col-xs-4{width:33.333%}.col-xs-8{width:66.667%}
+@media(min-width:768px){
+ .vc_col-sm-3,.col-sm-3{width:25%}
+ .col-sm-6{width:50%}
+ .vc_col-sm-9,.col-sm-9{width:75%}
+ .vc_col-sm-12{width:100%}
+}
+@media(min-width:992px){
+ .col-md-3{width:25%}.col-md-4{width:33.333%}.col-md-6{width:50%}
+ .col-md-8{width:66.667%}.col-md-9{width:75%}.col-md-12{width:100%}
+}
+.wpb_content_element{margin-bottom:20px}
+.vc_separator{border-top:1px solid #ddd;margin:12px 0}
+.vc_separator .vc_sep_holder{display:none}
+/* 탭 */
+.vc_tta-tabs-list{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.vc_tta-tab>a{display:block;padding:12px 20px;background:#f2f2f2;border:1px solid #ddd;border-bottom:0;border-radius:8px 8px 0 0;color:#333;text-decoration:none;font-weight:600}
+.vc_tta-tab.vc_active>a{background:#fff;color:#24426f}
+.vc_tta-panels{border:1px solid #ddd;background:#fff;padding:24px}
+.vc_tta-panel{display:none}
+.vc_tta-panel.vc_active{display:block}
+.vc_tta-panel-heading{display:none}
+/* 상품 카드 */
+.woocommerce ul.products{display:block!important;list-style:none;margin:0;padding:0}
+.woocommerce ul.products li.product{width:100%!important;max-width:100%;position:relative;border:1px solid #e6e6e6;border-radius:8px;padding:16px;background:#fff}
+.woocommerce .onsale{position:absolute;top:10px;right:10px;z-index:2;width:46px;height:46px;border-radius:50%;background:#7ac142;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.woocommerce-loop-product__link{display:block;text-decoration:none;color:inherit}
+.woocommerce-loop-product__link img{display:block;width:100%;margin:0 auto 10px}
+.woocommerce-loop-product__title{font-size:14px;margin:0 0 6px}
+.woocommerce .price{display:block;font-size:14px}
+.woocommerce .price del{color:#999;margin-right:6px}
+.woocommerce .price ins{text-decoration:none;color:#77a464;font-weight:700}
+.add_to_cart_button{display:inline-block;margin-top:12px;padding:9px 16px;background:#ff4564;color:#fff!important;border-radius:4px;text-decoration:none;font-size:14px;font-weight:600}
+/* 버튼 */
+.vc_btn3{display:inline-block;padding:11px 18px;border-radius:6px;background:#24426f;color:#fff!important;text-decoration:none;font-weight:600}
+.vc_btn3-container{margin:10px 0}
+/* FAQ 토글 */
+.vc_toggle{border:1px solid #e3e3e3;border-radius:8px;margin-bottom:10px;background:#fff}
+.vc_toggle_title{padding:14px 18px;cursor:pointer;font-weight:700}
+.vc_toggle_content{display:none;padding:0 18px 16px}
+.vc_toggle.vc_toggle_active .vc_toggle_content{display:block}
+/* 사이드바/검색 오버레이는 원본에서도 숨김 상태 */
+.pagesidebar,#searchdiv{display:none}
+.sub-menu{display:none!important}
+header .menu{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;margin:0;padding:0}
+#logo img{max-height:64px;width:auto}
+</style>
+<style id="cmp-changed">
 /* 섹션 전체 폭 배경 교대 */
 body{background:#fff}
 .vc_row.dd2{max-width:none;margin:0;padding:34px max(16px,calc((100vw - 1180px)/2));}
