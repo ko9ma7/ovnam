@@ -4,36 +4,18 @@
 <title>컴활 2급 상세페이지 비교</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{display:flex;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
-.pane{flex:1 1 50%;display:flex;flex-direction:column;min-width:0}
-.pane+.pane{border-left:3px solid #15364e}
-.label{flex:0 0 auto;padding:8px 14px;background:#15364e;color:#fff;font-size:14px;font-weight:800}
+body{display:flex;flex-direction:column;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
+.pane{flex:1 1 50%;display:flex;flex-direction:column;min-height:0;width:100%}
+.pane+.pane{border-top:3px solid #15364e}
+.label{flex:0 0 auto;padding:6px 14px;background:#15364e;color:#fff;font-size:14px;font-weight:800}
 .pane:last-child .label{background:#f06423}
-.frame-wrap{flex:1;position:relative;overflow:hidden}
-iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
-@media(max-width:760px){body{flex-direction:column}.pane{flex:1 1 50%}.pane+.pane{border-left:0;border-top:3px solid #15364e}}
+iframe{flex:1;width:100%;border:0;min-height:0}
 </style></head><body>
-<div class="pane"><div class="label">지금 페이지</div><div class="frame-wrap"><iframe id="left" src="original.html" title="지금 페이지"></iframe></div></div>
-<div class="pane"><div class="label">이렇게 바꾸면</div><div class="frame-wrap"><iframe id="right" src="changed.html" title="이렇게 바꾸면"></iframe></div></div>
+<div class="pane"><div class="label">지금 페이지</div><iframe id="top" src="original.html" title="지금 페이지"></iframe></div>
+<div class="pane"><div class="label">이렇게 바꾸면</div><iframe id="bottom" src="changed.html" title="이렇게 바꾸면"></iframe></div>
 <script>
 (function(){
- var DESIGN_W=1280;
- var frames=[document.getElementById('left'),document.getElementById('right')];
- function fit(){
-   frames.forEach(function(f){
-     var wrap=f.parentElement,w=wrap.clientWidth,h=wrap.clientHeight;
-     if(w>=DESIGN_W||w<600){
-       f.style.width=w+'px';f.style.height=h+'px';f.style.transform='none';
-     }else{
-       var s=w/DESIGN_W;
-       f.style.width=DESIGN_W+'px';f.style.height=(h/s)+'px';
-       f.style.transform='scale('+s+')';
-     }
-   });
- }
- fit();window.addEventListener('resize',fit);
- frames.forEach(function(f){f.addEventListener('load',fit);});
-
+ var frames=[document.getElementById('top'),document.getElementById('bottom')];
  var L=frames[0],R=frames[1];
  // 섹션 기준 동기화: 같은 id 섹션끼리 구간 진행률로 맞춘다
  function points(w){
@@ -48,7 +30,6 @@ iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
    var i=0;while(i<s.pts.length-2&&y>=s.pts[i+1])i++;
    var span=s.pts[i+1]-s.pts[i],prog=span>0?(y-s.pts[i])/span:0;
    prog=Math.max(0,Math.min(1,prog));
-   // 같은 id 구간으로 매핑 (없으면 같은 순번)
    var j=d.ids.indexOf(s.ids[i]);if(j<0)j=Math.min(i,d.pts.length-2);
    var dspan=d.pts[j+1]-d.pts[j];
    var max=dstW.document.documentElement.scrollHeight-dstW.innerHeight;
