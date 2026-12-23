@@ -5,18 +5,61 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:flex;flex-direction:column;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
-.pane{flex:1 1 50%;display:flex;flex-direction:column;min-height:0;width:100%}
+#toolbar{flex:0 0 auto;display:flex;gap:6px;padding:6px 10px;background:#0e2a3f}
+#toolbar button{padding:6px 14px;border:1px solid #3d6079;border-radius:999px;background:transparent;color:#cfe0ec;font-size:13px;font-weight:700;cursor:pointer}
+#toolbar button.on{background:#f06423;border-color:#f06423;color:#fff}
+#panes{flex:1;display:flex;flex-direction:column;min-height:0}
+.pane{flex:1 1 50%;display:flex;flex-direction:column;min-height:0;min-width:0;width:100%}
 .pane+.pane{border-top:3px solid #15364e}
 .label{flex:0 0 auto;padding:6px 14px;background:#15364e;color:#fff;font-size:14px;font-weight:800}
 .pane:last-child .label{background:#f06423}
-iframe{flex:1;width:100%;border:0;min-height:0}
-</style></head><body>
-<div class="pane"><div class="label">지금 페이지</div><iframe id="top" src="original.html" title="지금 페이지"></iframe></div>
-<div class="pane"><div class="label">이렇게 바꾸면</div><iframe id="bottom" src="changed.html" title="이렇게 바꾸면"></iframe></div>
+.frame-wrap{flex:1;position:relative;overflow:hidden;min-height:0}
+iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;transform-origin:0 0}
+body[data-mode="lr"] #panes{flex-direction:row}
+body[data-mode="lr"] .pane{width:50%}
+body[data-mode="lr"] .pane+.pane{border-top:0;border-left:3px solid #15364e}
+body[data-mode="orig"] .pane:last-child{display:none}
+body[data-mode="changed"] .pane:first-child{display:none}
+</style></head><body data-mode="tb">
+<div id="toolbar">
+<button type="button" data-set="tb" class="on">위아래</button>
+<button type="button" data-set="lr">좌우</button>
+<button type="button" data-set="orig">지금만</button>
+<button type="button" data-set="changed">바꾼 모습만</button>
+</div>
+<div id="panes">
+<div class="pane"><div class="label">지금 페이지</div><div class="frame-wrap"><iframe id="top" src="original.html" title="지금 페이지"></iframe></div></div>
+<div class="pane"><div class="label">이렇게 바꾸면</div><div class="frame-wrap"><iframe id="bottom" src="changed.html" title="이렇게 바꾸면"></iframe></div></div>
+</div>
 <script>
 (function(){
  var frames=[document.getElementById('top'),document.getElementById('bottom')];
  var L=frames[0],R=frames[1];
+ // 좌우 모드에서만 원본 설계 폭(1280)으로 축소해 카드 겹침 방지
+ var DESIGN_W=1280;
+ function fit(){
+   var lr=document.body.dataset.mode==='lr';
+   frames.forEach(function(f){
+     var wrap=f.parentElement,w=wrap.clientWidth,h=wrap.clientHeight;
+     if(lr&&w<DESIGN_W&&w>=600){
+       var s=w/DESIGN_W;
+       f.style.width=DESIGN_W+'px';f.style.height=(h/s)+'px';
+       f.style.transform='scale('+s+')';
+     }else{
+       f.style.width='100%';f.style.height='100%';f.style.transform='none';
+     }
+   });
+ }
+ window.addEventListener('resize',fit);
+ frames.forEach(function(f){f.addEventListener('load',fit);});
+ document.querySelectorAll('#toolbar button').forEach(function(b){
+   b.addEventListener('click',function(){
+     document.body.dataset.mode=b.dataset.set;
+     document.querySelectorAll('#toolbar button').forEach(function(x){x.classList.toggle('on',x===b);});
+     fit();
+   });
+ });
+ fit();
  // 섹션 기준 동기화: 같은 id 섹션끼리 구간 진행률로 맞춘다
  function points(w){
    var doc=w.document,secs=doc.querySelectorAll('#content .vc_row.dd2[id]');
@@ -39,6 +82,8 @@ iframe{flex:1;width:100%;border:0;min-height:0}
  function bind(src,dst){
    src.addEventListener('load',function(){
      src.contentWindow.addEventListener('scroll',function(){
+       var m=document.body.dataset.mode;
+       if(m==='orig'||m==='changed')return;
        var w=src.contentWindow;
        if(expected.has(w)&&Math.abs(w.scrollY-expected.get(w))<3){expected.delete(w);return;}
        var ty=mapY(w,dst.contentWindow);
