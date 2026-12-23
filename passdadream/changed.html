@@ -1642,10 +1642,12 @@ header .menu{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;margin:0;p
 <style id="cmp-changed">
 /* 섹션 전체 폭 배경 교대 */
 body{background:#fff}
-.vc_row.dd2{max-width:none;margin:0;padding:34px max(16px,calc((100vw - 1180px)/2));}
-.vc_row.dd2:nth-of-type(even){background:#eef5fb}
-#dd2-difference{background:#eaf1fb!important}
-#dd2-notice{background:#fff8ec!important}
+/* 행은 이미 1170px 컨테이너 안에 있다. 100vw 기준 패딩을 또 넣으면
+   전체 폭 모드에서 내용이 중앙 좁은 폭으로 찌그러진다. 배경만 전폭 확장 */
+.vc_row.dd2{max-width:none;margin:0;padding:34px 0;position:relative}
+.vc_row.dd2:nth-of-type(even){background:#eef5fb;box-shadow:0 0 0 100vmax #eef5fb;clip-path:inset(0 -100vmax)}
+#dd2-difference{background:#eaf1fb!important;box-shadow:0 0 0 100vmax #eaf1fb;clip-path:inset(0 -100vmax)}
+#dd2-notice{background:#fff8ec!important;box-shadow:0 0 0 100vmax #fff8ec;clip-path:inset(0 -100vmax)}
 /* 큰 수강신청 버튼 */
 .cmp-big-cta{display:block;margin:12px 0 6px;padding:16px 18px;background:#f06423;color:#fff!important;font-size:19px;font-weight:800;text-align:center;border-radius:12px;text-decoration:none;box-shadow:0 8px 20px rgba(240,100,35,.35)}
 .cmp-big-cta:active{transform:translateY(1px)}
@@ -1732,14 +1734,22 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script><style id="cmp-force-visible">
 /* 비교 페이지: 스크롤 등장 애니메이션 초기 숨김 강제 해제 */
-body.page-id-78438 [data-dd2-motion],
-body.page-id-78438 [data-dd2-motion] *,
-body.page-id-78438 .dd2-slogan-line,
-body.page-id-78438 #dd2-difference .dd2-impact-hero h2,
-body.page-id-78438 .wpb_animate_when_almost_visible,
-body.page-id-78438 .cmp-reveal{opacity:1!important;visibility:visible!important;animation:none!important}
-body.page-id-78438 [data-dd2-motion],
-body.page-id-78438 .cmp-reveal{transform:none!important}
+/* 원본 숨김 규칙이 [data-dd2-motion-kind][data-dd2-motion="ready"]로
+   속성 2개라, 같은 수준 이상 명시도로 덮어야 한다 */
+html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion],
+html body.page-id-78438 [data-dd2-motion-kind][data-dd2-motion] *,
+html body.page-id-78438 .dd2-editorial-point[data-dd2-motion] .dd2-neo-scene,
+html body.page-id-78438 .dd2-why-heading[data-dd2-motion] .dd2-why-kicker,
+html body.page-id-78438 .dd2-why-heading[data-dd2-motion] .dd2-why-main,
+html body.page-id-78438 .dd2-alt-heading[data-dd2-motion],
+html body.page-id-78438 .dd2-slogan-line,
+html body.page-id-78438 #dd2-difference .dd2-impact-hero h2,
+html body.page-id-78438 .wpb_animate_when_almost_visible,
+html body.page-id-78438 .cmp-reveal{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
+html body.page-id-78438 .dd2-neo-scene,
+html body.page-id-78438 .dd2-real-media,
+html body.page-id-78438 .dd2-edit-review{display:grid!important}
+html body.page-id-78438 .dd2-real-media{display:block!important}
 body.page-id-78438 .dd2-editorial-point .dd2-point-title:before{transform:scaleY(1)!important}
 body.page-id-78438 .dd2-editorial-point .dd2-point-title:after{transform:scaleX(1)!important}
 body.page-id-78438 iframe[src*="youtube.com/embed/"]{width:100%;aspect-ratio:16/9;height:auto;border:0}
@@ -1749,4 +1759,4 @@ body.page-id-78438 iframe[src*="youtube.com/embed/"]{width:100%;aspect-ratio:16/
 .vc_tta-panels,.vc_tta-panel,.vc_tta-panel-body{height:auto!important;overflow:visible!important}
 .cmp-big-cta{clear:both}
 </style>
-</body></html>
+<script>document.querySelectorAll('[data-dd2-motion="ready"]').forEach(function(e){e.setAttribute("data-dd2-motion","played")});</script></body></html>
