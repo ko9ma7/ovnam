@@ -34,15 +34,35 @@ iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
  fit();window.addEventListener('resize',fit);
  frames.forEach(function(f){f.addEventListener('load',fit);});
 
- var L=frames[0],R=frames[1],syncing=false;
- function ratio(w){var d=w.document.documentElement;var max=d.scrollHeight-w.innerHeight;return max>0?w.scrollY/max:0;}
- function apply(w,r){var d=w.document.documentElement;var max=d.scrollHeight-w.innerHeight;w.scrollTo(0,r*Math.max(max,0));}
+ var L=frames[0],R=frames[1];
+ // 섹션 기준 동기화: 같은 id 섹션끼리 구간 진행률로 맞춘다
+ function points(w){
+   var doc=w.document,secs=doc.querySelectorAll('#content .vc_row.dd2[id]');
+   var pts=[0],ids=[''];
+   secs.forEach(function(el){pts.push(el.getBoundingClientRect().top+w.scrollY);ids.push(el.id);});
+   pts.push(doc.documentElement.scrollHeight);ids.push('');
+   return {pts:pts,ids:ids};
+ }
+ function mapY(srcW,dstW){
+   var s=points(srcW),d=points(dstW),y=srcW.scrollY;
+   var i=0;while(i<s.pts.length-2&&y>=s.pts[i+1])i++;
+   var span=s.pts[i+1]-s.pts[i],prog=span>0?(y-s.pts[i])/span:0;
+   prog=Math.max(0,Math.min(1,prog));
+   // 같은 id 구간으로 매핑 (없으면 같은 순번)
+   var j=d.ids.indexOf(s.ids[i]);if(j<0)j=Math.min(i,d.pts.length-2);
+   var dspan=d.pts[j+1]-d.pts[j];
+   var max=dstW.document.documentElement.scrollHeight-dstW.innerHeight;
+   return Math.max(0,Math.min(max,d.pts[j]+prog*dspan));
+ }
+ var expected=new Map();
  function bind(src,dst){
    src.addEventListener('load',function(){
      src.contentWindow.addEventListener('scroll',function(){
-       if(syncing)return;syncing=true;
-       apply(dst.contentWindow,ratio(src.contentWindow));
-       requestAnimationFrame(function(){syncing=false;});
+       var w=src.contentWindow;
+       if(expected.has(w)&&Math.abs(w.scrollY-expected.get(w))<3){expected.delete(w);return;}
+       var ty=mapY(w,dst.contentWindow);
+       expected.set(dst.contentWindow,ty);
+       dst.contentWindow.scrollTo(0,ty);
      },{passive:true});
    });
  }

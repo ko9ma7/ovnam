@@ -1639,4 +1639,23 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('.vc_tta-tab a'); if(t){var href=t.getAttribute('href')||''; var hash=href.indexOf('#')>-1?href.slice(href.indexOf('#')):''; if(hash){var p=document.querySelector(hash); if(p){e.preventDefault(); var tabs=p.closest('.vc_tta-tabs'); tabs.querySelectorAll('.vc_tta-panel').forEach(function(x){x.classList.remove('vc_active')}); p.classList.add('vc_active'); tabs.querySelectorAll('.vc_tta-tab').forEach(function(x){x.classList.remove('vc_active')}); t.parentElement.classList.add('vc_active');}}}
  var tg=e.target.closest('.vc_toggle_title'); if(tg){tg.parentElement.classList.toggle('vc_toggle_active');}
 });
-</script></body></html>
+</script><style id="cmp-force-visible">
+/* 비교 페이지: 스크롤 등장 애니메이션 초기 숨김 강제 해제 */
+body.page-id-78438 [data-dd2-motion],
+body.page-id-78438 [data-dd2-motion] *,
+body.page-id-78438 .dd2-slogan-line,
+body.page-id-78438 #dd2-difference .dd2-impact-hero h2,
+body.page-id-78438 .wpb_animate_when_almost_visible,
+body.page-id-78438 .cmp-reveal{opacity:1!important;visibility:visible!important;animation:none!important}
+body.page-id-78438 [data-dd2-motion],
+body.page-id-78438 .cmp-reveal{transform:none!important}
+body.page-id-78438 .dd2-editorial-point .dd2-point-title:before{transform:scaleY(1)!important}
+body.page-id-78438 .dd2-editorial-point .dd2-point-title:after{transform:scaleX(1)!important}
+body.page-id-78438 iframe[src*="youtube.com/embed/"]{width:100%;aspect-ratio:16/9;height:auto;border:0}
+/* 상품 카드 float로 컨테이너가 접히지 않게 */
+.woocommerce ul.products{overflow:hidden}
+.woocommerce ul.products li.product{float:none!important;height:auto!important;clear:both}
+.vc_tta-panels,.vc_tta-panel,.vc_tta-panel-body{height:auto!important;overflow:visible!important}
+.cmp-big-cta{clear:both}
+</style>
+</body></html>
