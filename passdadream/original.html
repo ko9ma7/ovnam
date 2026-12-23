@@ -1636,7 +1636,7 @@ header .menu{display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;margin:0;p
 </style>
 <script>
 document.addEventListener('click',function(e){
- var t=e.target.closest('.vc_tta-tab a'); if(t){var href=t.getAttribute('href')||''; var hash=href.indexOf('#')>-1?href.slice(href.indexOf('#')):''; if(hash){var p=document.querySelector(hash); if(p){e.preventDefault(); var tabs=p.closest('.vc_tta-tabs'); tabs.querySelectorAll('.vc_tta-panel').forEach(function(x){x.classList.remove('vc_active')}); p.classList.add('vc_active'); tabs.querySelectorAll('.vc_tta-tab').forEach(function(x){x.classList.remove('vc_active')}); t.parentElement.classList.add('vc_active');}}}
+ var t=e.target.closest('.vc_tta-tab a'); if(t){var href=t.getAttribute('href')||''; var hash=href.indexOf('#')>-1?href.slice(href.indexOf('#')):''; if(hash){var p=document.getElementById(hash.slice(1)); if(p){e.preventDefault(); var tabs=p.closest('.vc_tta-tabs'); tabs.querySelectorAll('.vc_tta-panel').forEach(function(x){x.classList.remove('vc_active')}); p.classList.add('vc_active'); tabs.querySelectorAll('.vc_tta-tab').forEach(function(x){x.classList.remove('vc_active')}); t.parentElement.classList.add('vc_active');}}}
  var tg=e.target.closest('.vc_toggle_title'); if(tg){tg.parentElement.classList.toggle('vc_toggle_active');}
 });
 </script><style id="cmp-force-visible">
